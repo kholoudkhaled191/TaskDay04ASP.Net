@@ -1,0 +1,24 @@
+﻿@using TaskDay3ASP.Net.ViewModels
+@model StudentWithExterDep
+
+
+<form asp-action="saveAdd" method="post">
+    <div>
+        <label>Student Name</label>
+        <input asp-for="Name" />
+    </div>
+
+     <div>
+        <label>Student Age</label>
+        <input asp-for="age" />
+    </div>
+
+    <div>
+        <label>Department</label> 
+        <select asp-for="DepartmentId"
+        asp-items="@(new SelectList(Model.DepartmentList, "Id", "Name"))">
+</select>
+        </select>
+    </div>
+    <button type="submit">Save</button>
+</form>

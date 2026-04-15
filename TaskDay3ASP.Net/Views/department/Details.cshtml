@@ -1,0 +1,13 @@
+﻿@using TaskDay3ASP.Net.ViewModels
+@model DepWithExtraViewModel
+<h2>@Model.DepartmentName</h2>
+
+<label>Students > 25:</label>
+<select class="form-control">
+    @foreach (var student in Model.StudentsNames)
+    {
+        <option>@student</option>
+    }
+</select>
+
+<p>Department State: @Model.DepartmentState</p>

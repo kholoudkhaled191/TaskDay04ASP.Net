@@ -1,0 +1,44 @@
+﻿@model List<Department>
+
+@{
+    ViewData["Title"] = "Department Index";
+}
+
+<h1 class="text-center my-4">Hello in Departments</h1>
+
+<div class="container">
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            @item.Name
+                        </h5>
+
+                        <p class="card-text">
+                            <strong>Students:</strong>
+                            @item.Students?.Count()
+                        </p>
+
+                        <a href="/Department/Details/@item.Id" class="btn btn-outline-primary btn-sm">
+                            Details
+                        </a>
+
+                           <a href="/Department/edit/@item.Id" class="btn btn-outline-primary btn-sm">
+                            Edit
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    </div>
+
+</div>
